@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday নইর ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #fce7f3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      color: #4a2c38;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 20px;
+      animation: fadeIn 0.6s ease;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px 24px;
+      width: 100%;
+      box-shadow: 0 14px 36px rgba(219, 112, 147, 0.22);
+      border: 1px solid rgba(255, 192, 203, 0.6);
+    }
+
+    h1, h2 { color: #c2185b; margin-bottom: 10px; }
+    p.sub { color: #7a4b5e; font-size: 15px; margin-bottom: 20px; }
+
+    .btn {
+      background: linear-gradient(135deg, #f06292, #d81b60);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(216, 27, 96, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(216, 27, 96, 0.4); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-outline {
+      background: #fff;
+      color: #d81b60;
+      border: 1.5px solid #f48fb1;
+      padding: 8px 18px;
+      font-size: 14px;
+      margin-top: 10px;
+      box-shadow: none;
+    }
+
+    /* PIN Screen */
+    .pin-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 10px;
+    }
+    .pin-inputs input {
+      width: 52px;
+      height: 58px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      border-radius: 14px;
+      border: 2px solid #f48fb1;
+      background: #fff5f8;
+      color: #c2185b;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .pin-inputs input:focus { border-color: #d81b60; }
+    .pin-error { color: #d81b60; font-size: 14px; min-height: 20px; margin-top: 8px; font-weight: 500; }
+
+    /* Balloons */
+    .balloon-area {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .balloon {
+      width: 68px;
+      height: 84px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: inset -6px -8px 16px rgba(0,0,0,0.12);
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.2s, opacity 0.3s;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      width: 1.5px;
+      height: 24px;
+      background: #b08090;
+    }
+    .balloon.popped { transform: scale(1.6); opacity: 0; pointer-events: none; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    #complimentBox {
+      min-height: 28px;
+      color: #c2185b;
+      font-weight: 600;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    /* Cake */
+    .cake-wrap { font-size: 96px; cursor: pointer; user-select: none; margin: 16px 0; transition: transform 0.3s; }
+    .cake-wrap:hover { transform: scale(1.06); }
+    .flame {
+      font-size: 36px;
+      display: block;
+      margin-bottom: -24px;
+      animation: flicker 0.6s infinite alternate;
+    }
+    .flame.out { opacity: 0; transform: scale(0.2); transition: all 0.4s; }
+    @keyframes flicker { from { opacity: 0.85; transform: scale(0.95); } to { opacity: 1; transform: scale(1.08); } }
+
+    /* Polaroid Gallery */
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 26px;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.14);
+      transform: rotate(-2deg);
+      transition: transform 0.3s;
+      margin: 10px auto;
+      width: 100%;
+      max-width: 300px;
+      cursor: pointer;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+    .polaroid img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .polaroid-caption {
+      font-family: 'Playfair Display', 'Hind Siliguri', serif;
+      font-style: italic;
+      color: #5d3a49;
+      margin-top: 12px;
+      font-size: 16px;
+    }
+    .gallery-nav { display: flex; justify-content: center; gap: 12px; align-items: center; margin-top: 12px; }
+
+    /* Flip Cards */
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .flip-card { background: transparent; height: 110px; perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.6s; transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 10px; font-weight: 600; font-size: 14px;
+    }
+    .flip-front { background: linear-gradient(135deg, #f8bbd0, #f48fb1); color: #880e4f; }
+    .flip-back { background: #fff5f8; border: 2px solid #f06292; color: #c2185b; transform: rotateY(180deg); }
+
+    /* Envelope */
+    .envelope {
+      width: 240px;
+      height: 150px;
+      background: #f48fb1;
+      border-radius: 12px;
+      position: relative;
+      margin: 20px auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 10px 24px rgba(216, 27, 96, 0.25);
+      transition: transform 0.3s;
+    }
+    .envelope:hover { transform: scale(1.05); }
+    .letter-box {
+      display: none;
+      text-align: left;
+      background: #fff9fb;
+      border: 1.5px solid #f8bbd0;
+      padding: 18px;
+      border-radius: 14px;
+      line-height: 1.7;
+      font-size: 15px;
+      color: #4a2c38;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+    .letter-box.open { display: block; animation: fadeIn 0.5s ease; }
+
+    /* Gift Box */
+    .gift-emoji { font-size: 92px; cursor: pointer; display: inline-block; transition: transform 0.3s; margin: 14px 0; }
+    .gift-emoji:hover { transform: scale(1.12) rotate(5deg); }
+    .coupon {
+      display: none;
+      background: linear-gradient(135deg, #fff5f8, #fce4ec);
+      border: 2px dashed #d81b60;
+      padding: 18px;
+      border-radius: 16px;
+      margin-top: 14px;
+      animation: fadeIn 0.5s ease;
+    }
+    .coupon.show { display: block; }
+
+    /* Modal for zoom */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      justify-content: center; align-items: center; z-index: 999; padding: 20px;
+    }
+    .modal.active { display: flex; }
+    .modal img { max-width: 95%; max-height: 88vh; border-radius: 12px; border: 4px solid #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PIN Lock Screen -->
+  <div id="screen-pin" class="screen active">
+    <div class="card" id="pinCard">
+      <h1>🔒 গোপন দরজা</h1>
+      <p class="sub">ভেতরে ঢুকতে ৪ সংখ্যার গোপন পিন দাও</p>
+      <div class="pin-inputs">
+        <input type="password" maxlength="1" inputmode="numeric" />
+        <input type="password" maxlength="1" inputmode="numeric" />
+        <input type="password" maxlength="1" inputmode="numeric" />
+        <input type="password" maxlength="1" inputmode="numeric" />
+      </div>
+      <div id="pinError" class="pin-error"></div>
+      <button class="btn" onclick="checkPin()">প্রবেশ করো ❤️</button>
+    </div>
+  </div>
+
+  <!-- 2. Balloon Screen -->
+  <div id="screen-balloons" class="screen">
+    <div class="card">
+      <h2>সবগুলো বেলুন ফাটাও! 🎈</h2>
+      <p class="sub">প্রতিটি বেলুনের ভেতরে তোমার জন্য মিষ্টি কথা লুকানো আছে</p>
+      <div class="balloon-area">
+        <div class="balloon" style="background:#f06292; animation-delay:0s;" onclick="popBalloon(this, 'তোমার হাসিটা সত্যিই জাদুকরী ✨')">💗</div>
+        <div class="balloon" style="background:#ba68c8; animation-delay:0.4s;" onclick="popBalloon(this, 'তুমি আমার সবচেয়ে প্রিয় মানুষ 💕')">🌸</div>
+        <div class="balloon" style="background:#ff8a65; animation-delay:0.8s;" onclick="popBalloon(this, 'তোমার সাথে প্রতিটি মুহূর্ত স্পেশাল 🥰')">✨</div>
+        <div class="balloon" style="background:#4dd0e1; animation-delay:1.2s;" onclick="popBalloon(this, 'সারা জীবন এভাবেই খুশি থেকো নইর! 🎉')">💫</div>
+      </div>
+      <div id="complimentBox"></div>
+      <button id="afterBalloonsBtn" class="btn" style="display:none;" onclick="goTo('screen-cake')">পরের সারপ্রাইজ ➡️</button>
+    </div>
+  </div>
+
+  <!-- 3. Cake Screen -->
+  <div id="screen-cake" class="screen">
+    <div class="card">
+      <h2>Happy Birthday নইর! 🎉</h2>
+      <p class="sub">একটা সুন্দর উইশ করে কেকের মোমবাতিতে ট্যাপ করো</p>
+      <div class="cake-wrap" onclick="blowCandle()">
+        <span id="candleFlame" class="flame">🔥</span>
+        🎂
+      </div>
+      <p id="cakeMsg" class="sub" style="color:#c2185b; font-weight:600;"></p>
+      <button id="afterCakeBtn" class="btn" style="display:none;" onclick="goTo('screen-gallery')">আমাদের স্মৃতি দেখো 📸</button>
+    </div>
+  </div>
+
+  <!-- 4. Polaroid Gallery -->
+  <div id="screen-gallery" class="screen">
+    <div class="card">
+      <h2>A Beautiful Soul 💖</h2>
+      <p class="sub">ছবিতে ট্যাপ করলে বড় করে দেখতে পারবে</p>
+      <div class="polaroid" onclick="openZoom()">
+        <img id="polaroidImg" src="couple.jpg" alt="নইর ও জিসান" />
+        <div id="polaroidCap" class="polaroid-caption">তুমি ও আমি — একসাথে সবসময় ❤️</div>
+      </div>
+      <div class="gallery-nav">
+        <button class="btn btn-outline" onclick="changeSlide(-1)">⬅️</button>
+        <span id="slideCounter" style="font-weight:600; color:#c2185b;">1 / 3</span>
+        <button class="btn btn-outline" onclick="changeSlide(1)">➡️</button>
+      </div>
+      <div>
+        <label class="btn btn-outline" style="display:inline-block; cursor:pointer;">
+          📷 ছবি পরিবর্তন করুন
+          <input type="file" accept="image/*" style="display:none;" onchange="uploadPhoto(event)" />
+        </label>
+      </div>
+      <button class="btn" onclick="goTo('screen-cards')">কেন তুমি স্পেশাল? 💌</button>
+    </div>
+  </div>
+
+  <!-- 5. Flip Cards -->
+  <div id="screen-cards" class="screen">
+    <div class="card">
+      <h2>তুমি কেন স্পেশাল? 🌸</h2>
+      <p class="sub">প্রতিটি কার্ডে ট্যাপ করে দেখো</p>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">কার্ড ১ ✨</div>
+            <div class="flip-back">তোমার মনটা ভীষণ সুন্দর ও পবিত্র</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">কার্ড ২ 😊</div>
+            <div class="flip-back">তোমার একটুখানি হাসিতেই মন ভালো হয়ে যায়</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">কার্ড ৩ 💕</div>
+            <div class="flip-back">তুমি পাশে থাকলে সব কিছু সহজ লাগে</div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">কার্ড ৪ 👑</div>
+            <div class="flip-back">আমার পৃথিবীর সবচেয়ে প্রিয় মানুষ তুমি</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn" onclick="goTo('screen-letter')">তোমার জন্য চিঠি ✉️</button>
+    </div>
+  </div>
+
+  <!-- 6. Envelope & Letter -->
+  <div id="screen-letter" class="screen">
+    <div class="card">
+      <h2>একটি বিশেষ চিঠি 💌</h2>
+      <p class="sub">খামটি খুলতে ট্যাপ করো</p>
+      <div id="envelopeBox" class="envelope" onclick="openLetter()">💌 খুলে পড়ো</div>
+      <div id="letterContent" class="letter-box"></div>
+      <button id="editLetterBtn" class="btn btn-outline" style="display:none;" onclick="editLetter()">✏️ মেসেজ এডিট করুন</button>
+      <button id="afterLetterBtn" class="btn" style="display:none;" onclick="goTo('screen-gift')">শেষ সারপ্রাইজ 🎁</button>
+    </div>
+  </div>
+
+  <!-- 7. Gift Box & Coupon -->
+  <div id="screen-gift" class="screen">
+    <div class="card">
+      <h2>তোমার গিফট বক্স 🎁</h2>
+      <p class="sub">গিফট বক্সে ট্যাপ করে দেখো ভেতরে কী আছে!</p>
+      <div class="gift-emoji" onclick="openGift()">🎁</div>
+      <div id="couponBox" class="coupon">
+        <h2 style="margin-bottom:6px;">🎟️ VIP ট্রিট কুপন</h2>
+        <p style="font-weight:600; color:#4a2c38;">১টি ফ্রি ট্রিট ও লং ড্রাইভ — তোমার পছন্দের জায়গায়!</p>
+        <p style="font-size:13px; color:#c2185b; margin-top:6px;">সৌজন্যে: তোমার জিসান ❤️</p>
+      </div>
+      <button class="btn btn-outline" onclick="goTo('screen-balloons')">আবার প্রথম থেকে দেখো 🔄</button>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div id="zoomModal" class="modal" onclick="this.classList.remove('active')">
+    <img id="zoomImg" src="" alt="Zoom" />
+  </div>
+
+  <script>
+    const SECRET_PIN = "5656";
+    let poppedCount = 0;
+    let currentSlide = 0;
+
+    const slides = [
+      { img: "couple.jpg", cap: "তুমি ও আমি — একসাথে সবসময় ❤️" },
+      { img: "couple.jpg", cap: "প্রতিটি জন্মদিনে এভাবেই পাশে থেকো ✨" },
+      { img: "couple.jpg", cap: "শুভ জন্মদিন, আমার প্রিয় নইর 🌸" }
+    ];
+
+    let letterText = `প্রিয় নইর,\n\nশুভ জন্মদিন! ❤️\nতোমার জীবনের এই নতুন বছরটা আনন্দ, হাসি আর অসংখ্য সুন্দর স্মৃতিতে ভরে উঠুক। তুমি আমার কাছে কতটা স্পেশাল, তা হয়তো কথায় বলে বোঝানো সম্ভব নয়।\n\nসবসময় এভাবেই হাসিখুশি থেকো।\n\nইতি,\nতোমার জিসান ❤️`;
+
+    // PIN input auto-focus
+    const inputs = document.querySelectorAll('.pin-inputs input');
+    inputs.forEach((inp, idx) => {
+      inp.addEventListener('input', () => {
+        if (inp.value.length === 1 && idx < inputs.length - 1) inputs[idx + 1].focus();
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && idx > 0) inputs[idx - 1].focus();
+        if (e.key === 'Enter') checkPin();
+      });
+    });
+
+    function checkPin() {
+      const entered = Array.from(inputs).map(i => i.value).join('');
+      const error = document.getElementById('pinError');
+      const card = document.getElementById('pinCard');
+      if (entered === SECRET_PIN) {
+        error.textContent = '';
+        goTo('screen-balloons');
+      } else {
+        error.textContent = 'ভুল পিন! আবার চেষ্টা করো 💕';
+        card.style.animation = 'shake 0.4s';
+        setTimeout(() => card.style.animation = '', 400);
+        inputs.forEach(i => i.value = '');
+        inputs[0].focus();
+      }
+    }
+
+    function goTo(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function popBalloon(el, msg) {
+      if (el.classList.contains('popped')) return;
+      el.classList.add('popped');
+      poppedCount++;
+      document.getElementById('complimentBox').textContent = msg;
+      if (poppedCount === 4) {
+        document.getElementById('afterBalloonsBtn').style.display = 'inline-block';
+      }
+    }
+
+    function blowCandle() {
+      document.getElementById('candleFlame').classList.add('out');
+      document.getElementById('cakeMsg').textContent = 'ইয়ে! তোমার সব ইচ্ছে পূরণ হোক নইর 🎉✨';
+      document.getElementById('afterCakeBtn').style.display = 'inline-block';
+    }
+
+    function changeSlide(dir) {
+      currentSlide = (currentSlide + dir + slides.length) % slides.length;
+      document.getElementById('polaroidImg').src = slides[currentSlide].img;
+      document.getElementById('polaroidCap').textContent = slides[currentSlide].cap;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+    }
+
+    function uploadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        slides[currentSlide].img = e.target.result;
+        document.getElementById('polaroidImg').src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openZoom() {
+      document.getElementById('zoomImg').src = document.getElementById('polaroidImg').src;
+      document.getElementById('zoomModal').classList.add('active');
+    }
+
+    function openLetter() {
+      document.getElementById('envelopeBox').style.display = 'none';
+      const box = document.getElementById('letterContent');
+      box.textContent = letterText;
+      box.classList.add('open');
+      document.getElementById('editLetterBtn').style.display = 'inline-block';
+      document.getElementById('afterLetterBtn').style.display = 'inline-block';
+    }
+
+    function editLetter() {
+      const updated = prompt('চিঠির নতুন লেখা লিখুন:', letterText);
+      if (updated !== null && updated.trim() !== '') {
+        letterText = updated;
+        document.getElementById('letterContent').textContent = letterText;
+      }
+    }
+
+    function openGift() {
+      document.getElementById('couponBox').classList.add('show');
+    }
+  </script>
+</body>
+</html>
